@@ -1,0 +1,322 @@
+/* ==========================================
+   ตั้งค่าพื้นฐานสำหรับหน้าเว็บ
+========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.content {
+    flex: 1;
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #f4f4f9;
+}
+
+/* ==========================================
+   สไตล์และโครงสร้างหลักของ FOOTER
+========================================== */
+.site-footer {
+    background-color: #0f172a; /* พื้นหลังสีเข้มสไตล์ปีกนกกาเหว่า/Slate */
+    color: #f8fafc; /* ตัวอักษรสีขาวนวล */
+    padding: 60px 20px 25px;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 0.9fr 1.5fr; /* จัดสัดส่วนคอลัมน์ให้สมดุล */
+    gap: 50px;
+}
+
+/* ------------------------------------------
+   ลูกเล่นสัมผัสบริเวณหัวข้อใหญ่ (Clickable Headings)
+------------------------------------------ */
+.footer-heading-link {
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+.footer-section h3 {
+    color: #38bdf8; /* สีฟ้านีออนเทคโนโลยี */
+    font-size: 19px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s ease;
+}
+
+.header-icon {
+    font-size: 11px;
+    opacity: 0;
+    transform: translate(-5px, 5px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* เมื่อ Hover หัวข้อ: ข้อความเปลี่ยนสี + ไอคอนลิงก์ลอยสไลด์ออกมา */
+.footer-heading-link:hover h3 {
+    color: #60a5fa;
+}
+
+.footer-heading-link:hover .header-icon {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+/* ------------------------------------------
+   1. ส่วนคอลัมน์เกี่ยวกับเรา & ลูกเล่นรูปภาพโลโก้
+------------------------------------------ */
+.logo-wrapper {
+    margin-bottom: 20px;
+    display: inline-block;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.footer-logo {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.4s ease, filter 0.3s ease;
+}
+
+/* เอฟเฟกต์รูปภาพโลโก้เมื่อ Hover: ขยายตัวเล็กน้อยและสว่างขึ้น */
+.logo-wrapper:hover .footer-logo {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+.footer-about p {
+    color: #cbd5e1;
+    text-align: justify;
+}
+
+/* ------------------------------------------
+   2. ส่วนเมนูเว็บไซต์ & เอฟเฟกต์ Hover
+------------------------------------------ */
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links ul li {
+    margin-bottom: 12px;
+}
+
+.footer-links ul li a {
+    color: #f8fafc;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.footer-links ul li a i {
+    font-size: 13px;
+    margin-right: 8px;
+    color: #38bdf8;
+    transition: transform 0.3s ease;
+}
+
+/* ลูกเล่น Hover เมนูย่อย: ข้อความขยับไปทางขวา + ลูกศรดันไปข้างหน้า */
+.footer-links ul li a:hover {
+    color: #38bdf8;
+    transform: translateX(8px);
+}
+
+.footer-links ul li a:hover i {
+    transform: translateX(3px) scale(1.2);
+}
+
+/* ------------------------------------------
+   3. ส่วนช่องทางติดต่อ & ลูกเล่นการ์ดรูปโปรไฟล์
+------------------------------------------ */
+.contact-profile-card {
+    background-color: #1e293b;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #334155;
+    transition: all 0.3s ease;
+}
+
+/* รูปโปรไฟล์ ดรุณี */
+.profile-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #38bdf8;
+    transition: transform 0.3s ease;
+}
+
+.profile-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.profile-dept {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+/* ลูกเล่นรูปภาพโปรไฟล์สั่น/ขยายเมื่อผู้ใช้โฟกัสการ์ด */
+.contact-profile-card:hover {
+    background-color: #1e293be6;
+    border-color: #38bdf8;
+    transform: translateY(-2px);
+}
+
+.contact-profile-card:hover .profile-img {
+    transform: scale(1.1);
+}
+
+/* รายละเอียดข้อความติดต่อ */
+.contact-details p {
+    margin-bottom: 12px;
+    color: #cbd5e1;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.contact-details p i {
+    color: #38bdf8;
+    margin-top: 5px;
+    width: 16px;
+    text-align: center;
+}
+
+/* ปุ่มโซเชียลมีเดียพร้อมอนิเมชันลูกเล่น */
+.social-icons {
+    margin-top: 22px;
+    display: flex;
+    gap: 12px;
+}
+
+.social-icons a {
+    color: #ffffff;
+    background-color: #1e293b;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ลูกเล่นเมื่อ Hover โซเชียล: ลอยตัวขึ้นด้านบน + หมุน 360 องศา + เปลี่ยนสีตามแบรนด์ */
+.social-icons a:hover {
+    transform: translateY(-5px) rotate(360deg);
+    color: #ffffff;
+}
+
+.social-icons a.icon-fb:hover { background-color: #1877f2; }
+.social-icons a.icon-line:hover { background-color: #06c755; }
+.social-icons a.icon-tw:hover { background-color: #1da1f2; }
+.social-icons a.icon-yt:hover { background-color: #ff0000; }
+
+/* ------------------------------------------
+   แถบลิขสิทธิ์ด้านล่างสุด (Footer Bottom)
+------------------------------------------ */
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #334155;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* ==========================================
+   Responsive Design (การปรับแต่งให้เข้ากับหน้าจอมือถือ)
+========================================== */
+@media (max-width: 992px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr; /* แท็บเล็ตแสดงผล 2 คอลัมน์ */
+        gap: 40px;
+    }
+    .footer-section.footer-about {
+        grid-column: span 2; /* ส่วนเกี่ยวกับเรากว้างเต็มในหน้าแท็บเล็ต */
+    }
+}
+
+@media (max-width: 768px) {
+    .site-footer {
+        padding: 50px 15px 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr; /* สมาร์ตโฟนปรับเลย์เอาท์เป็นแถวแนวตั้งเรียงเดี่ยว 100% */
+        gap: 35px;
+    }
+
+    .footer-section {
+        text-align: center; /* จัดเนื้อหาและส่วนประกอบทั้งหมดให้อยู่กึ่งกลางหน้าจอ */
+    }
+
+    .footer-heading-link {
+        margin-bottom: 15px;
+    }
+
+    .footer-section h3 {
+        justify-content: center; /* จัดกึ่งกลางหัวข้อพร้อมไอคอน */
+    }
+
+    .header-icon {
+        opacity: 0.5; /* บนอุปกรณ์พกพาให้ไอคอนลิงก์แสดงผลจางๆ ไว้เลยเพื่อให้รู้ว่ากดได้ */
+        transform: none;
+    }
+
+    .logo-wrapper {
+        margin: 0 auto 20px auto;
+    }
+
+    .footer-about p {
+        text-align: center; /* ปรับข้อความให้อยู่กึ่งกลางหน้าจอมือถือ */
+    }
+
+    .footer-links ul li a {
+        justify-content: center;
+    }
+
+    .contact-profile-card {
+        max-width: 320px;
+        margin: 0 auto 20px auto;
+        text-align: left; /* ภายในการ์ดยังให้อ่านจากซ้ายไปขวาเพื่อความสวยงาม */
+    }
+
+    .contact-details p {
+        justify-content: center;
+        text-align: left;
+        max-width: 380px;
+        margin: 0 auto 12px auto; /* รักษาบล็อกให้อยู่กึ่งกลางแต่จัดแนวข้อความชิดซ้าย */
+    }
+
+    .social-icons {
+        justify-content: center; /* ไอคอนแชร์โซเชียลอยู่กลางหน้าจอ */
+    }
+
+    /* สั่งปิดเอฟเฟกต์การย้ายตำแหน่งบางจุดบนหน้าจอมือถือ เพื่อเลี่ยงความหน่วงและการตอบสนองหน้าจอที่ผิดเพี้ยน */
+    .footer-links ul li a:hover {
+        transform: none;
+    }
+}
